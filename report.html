@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ridgeline weather network: health report, 1 March to 11 April 2025</title>
+<style>
+  :root { --ink:#1f2320; --soft:#5d625e; --rule:#c9ccc6; --stop:#9b2226; --stopbg:#f6dedc; --fix:#7a5200; --fixbg:#fbebc2; }
+  @page { size: A4; margin: 12mm 13mm; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #e9eae6; color: var(--ink); font: 9.4pt/1.36 "Segoe UI", Helvetica, Arial, sans-serif;
+         -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .page { width: 210mm; min-height: 297mm; margin: 8mm auto; padding: 12mm 13mm; background: #fff; }
+  h1, h2 { font-family: Georgia, "Times New Roman", serif; margin: 0; }
+  h1 { font-size: 19pt; line-height: 1.15; }
+  h2 { font-size: 12pt; margin: 3.5mm 0 1.6mm; padding-bottom: 1mm; border-bottom: 1.5pt solid var(--ink); }
+  p { margin: 0 0 1.6mm; }
+  .kicker { color: var(--soft); font-size: 8.5pt; margin-bottom: 1.5mm; display: flex; justify-content: space-between; }
+  .answers { display: grid; grid-template-columns: 1fr 1fr; gap: 6mm; margin-top: 4mm; }
+  .answers div { border-top: 3pt solid var(--ink); padding-top: 1.8mm; }
+  .answers div.go { border-color: var(--stop); }
+  .answers b.q { display: block; color: var(--soft); font-weight: 600; font-size: 8.5pt; }
+  .answers .a { font-family: Georgia, serif; font-size: 13pt; line-height: 1.25; margin: 0.8mm 0 1.2mm; }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { border-bottom: 0.6pt solid var(--rule); padding: 1mm 1.3mm; text-align: left; vertical-align: top; }
+  thead th { font-size: 8.5pt; color: var(--soft); font-weight: 600; border-bottom: 1pt solid var(--ink); }
+  .grid { table-layout: fixed; font-size: 8.6pt; line-height: 1.28; }
+    .grid td:first-child { font-weight: 600; }
+  .grid td:first-child span { display: block; font-weight: 400; color: var(--soft); }
+  .ok  { color: var(--soft); }
+  .fix { background: var(--fixbg); }
+  .out { background: var(--stopbg); }
+  .fix strong { color: var(--fix); }
+  .out strong { color: var(--stop); }
+  .key { font-size: 8.3pt; color: var(--soft); margin-top: 1.6mm; }
+  .key i { display: inline-block; width: 8pt; height: 8pt; vertical-align: -1pt; margin: 0 2pt 0 7pt; }
+  ol, ul { margin: 0; padding-left: 5mm; }
+  li { margin-bottom: 1.1mm; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 6mm; }
+  .steps li::marker { font-weight: 700; }
+  figure { margin: 0; }
+  figure svg { width: 100%; height: auto; display: block; }
+  figcaption { font-size: 8.3pt; color: var(--soft); margin-top: 1mm; }
+  .others { font-size: 9pt; }
+  .others td:first-child { width: 40mm; font-weight: 600; }
+  @media print { body { background: #fff; } .page { margin: 0; padding: 0; width: auto; min-height: 0; }
+                 .page + .page { break-before: page; } }
+  @media screen and (max-width: 800px) { .page { width: auto; margin: 0; padding: 6mm; } .answers, .two { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+
+<section class="page">
+  <div class="kicker"><span>Ridgeline Schools Weather Network</span><span>Data from 1 March to 11 April 2025 &middot; times are UTC</span></div>
+  <h1>What can go into the spring summary, and where the technician should go</h1>
+
+  <div class="answers">
+    <div class="go">
+      <b class="q">Where should the technician go next week?</b>
+      <p class="a">Foothills Community Garden (S04), on a sunny morning.</p>
+      <p>Its thermometer now reads several degrees too warm in sunshine, and it is getting worse. Nobody can repair those readings afterwards. The other faults can be corrected at a desk, are easy to remove, or have stopped.</p>
+    </div>
+    <div>
+      <b class="q">Which data is good enough?</b>
+      <p class="a">Most of it: about 99 readings in 100, once four corrections are made.</p>
+      <p>Keep all eight stations. Make the corrections below, and leave out only the periods shaded red. Do the corrections on a <em>copy</em> of the files and keep the originals.</p>
+    </div>
+  </div>
+
+  <h2>Station by station</h2>
+  <table class="grid">
+    <colgroup><col style="width:36mm"><col style="width:38mm"><col style="width:27mm"><col style="width:23mm"><col style="width:22mm"><col style="width:27mm"><col></colgroup>
+    <thead>
+      <tr><th>Station</th><th>Temperature</th><th>Humidity</th><th>Pressure</th><th>Wind speed</th><th>Rain</th><th>Sunlight</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Saddle Ridge Hut <span>S01 &middot; 2913 m</span></td>
+          <td class="ok" colspan="6">Use everything. It is colder and windier than the rest because it is high in the mountains.</td></tr>
+      <tr><td>North Mesa School <span>S02</span></td>
+          <td class="ok">Use</td><td class="ok">Use</td>
+          <td class="fix"><strong>Correct</strong><br>take off 6.6 hPa from 21 Mar 17:20</td>
+          <td class="ok">Use</td><td class="ok">Use</td><td class="ok">Use</td></tr>
+      <tr><td>Valley Library <span>S03</span></td>
+          <td class="out"><strong>Leave out</strong><br>18 Mar 06:00 to 21 Mar 14:00 (stuck at 6.5&nbsp;&deg;C), and four readings of &minus;40 or 85</td>
+          <td class="ok">Use</td><td class="ok">Use</td><td class="ok">Use</td><td class="ok">Use</td><td class="ok">Use</td></tr>
+      <tr><td>Foothills Community Garden <span>S04</span></td>
+          <td class="out"><strong>Leave out daytime</strong><br>from 28 Mar. Nights are fine. No daily highs or averages</td>
+          <td class="ok">Use</td><td class="ok">Use</td><td class="ok">Use</td>
+          <td class="out"><strong>Leave out daily rain</strong><br>29 Mar to 2 Apr 16:30 (blocked gauge)<sup>a</sup></td>
+          <td class="ok">Use</td></tr>
+      <tr><td>Eastside Rec Centre <span>S05 &middot; map pin wrong<sup>b</sup></span></td>
+          <td class="ok">Use</td>
+          <td class="out"><strong>Leave out</strong><br>7 Mar 12:10 to 11 Mar 00:00 (above 100%)</td>
+          <td class="ok">Use</td><td class="ok">Use</td><td class="ok">Use</td><td class="ok">Use</td></tr>
+      <tr><td>South Hills Fire Station <span>S06</span></td>
+          <td class="fix" colspan="6"><strong>Correct the times:</strong> from the logger stamp 24 Mar 10:10 onwards, add 6 hours to every row. The weather readings themselves are good.</td></tr>
+      <tr><td>Riverbend Farm <span>S07</span></td>
+          <td class="ok">Use</td><td class="ok">Use</td><td class="ok">Use</td>
+          <td class="fix"><strong>Correct</strong><br>multiply by 3.6 from 26 Mar 15:40</td>
+          <td class="ok">Use</td><td class="ok">Use</td></tr>
+      <tr><td>Plains Grange Hall <span>S08</span></td>
+          <td class="fix" colspan="6"><strong>Use, with two notes:</strong> nothing arrived from 16 Mar 14:00 to 18 Mar 01:30, so do not count 16&ndash;18 Mar as full days. 5 April is in the file twice: delete one copy.</td></tr>
+    </tbody>
+  </table>
+  <p class="key"><i style="margin-left:0;border:0.6pt solid var(--rule)"></i>use <i style="background:var(--fixbg)"></i>use after correcting <i style="background:var(--stopbg)"></i>leave out. Wind direction showed no problem we could detect.<br>
+  <sup>a</sup> The gauge let out 33.4 mm when it was cleaned; other stations measured 28&ndash;45 mm over the same days. You may add it to the six-week total, labelled &ldquo;29 March to 2 April&rdquo;, but never as 2 April rain.
+  <sup>b</sup> Use 39.7540, &minus;104.8957 (its GPS), about 20 km from the position on the install sheet.</p>
+
+  <h2>The four corrections, in order</h2>
+  <ol>
+    <li><b>South Hills, times:</b> add 6 hours from the row stamped 2025-03-24 10:10 (the first one after the stamps jump backwards). The GPS receiver shows the clock was set 6 hours slow when the battery was changed.</li>
+    <li><b>North Mesa, pressure:</b> subtract 6.6 hPa from 2025-03-21 17:20. The jump happens when the spare pressure board was fitted without calibration. Readings <em>before</em> the swap agree with the other stations.</li>
+    <li><b>Riverbend, wind speed:</b> multiply by 3.6 from 2025-03-26 15:40. The replacement anemometer appears to report metres per second instead of km/h.</li>
+    <li><b>Plains Grange, repeated day:</b> remove the second copy of 2025-04-05.</li>
+  </ol>
+</section>
+
+<section class="page">
+  <div class="kicker"><span>Ridgeline Schools Weather Network</span><span>The visit, and what can wait</span></div>
+  <h2 style="margin-top:2mm">Why Foothills Community Garden</h2>
+  <figure>
+    <!-- chart:start -->
+<svg viewBox="0 0 700 168" role="img" aria-label="Daily temperature difference at S04 against other stations, sunny hours and night" font-family="Segoe UI, Helvetica, Arial" font-size="10" fill="#5d625e">
+<line x1="34" x2="694" y1="133.6" y2="133.6" stroke="#dfe1dc" stroke-width="0.8"/><text x="29" y="136.6" text-anchor="end">-2&#176;</text>
+<line x1="34" x2="694" y1="104.7" y2="104.7" stroke="#1f2320" stroke-width="0.8"/><text x="29" y="107.7" text-anchor="end">0</text>
+<line x1="34" x2="694" y1="75.8" y2="75.8" stroke="#dfe1dc" stroke-width="0.8"/><text x="29" y="78.8" text-anchor="end">+2&#176;</text>
+<line x1="34" x2="694" y1="46.9" y2="46.9" stroke="#dfe1dc" stroke-width="0.8"/><text x="29" y="49.9" text-anchor="end">+4&#176;</text>
+<line x1="34" x2="694" y1="18.0" y2="18.0" stroke="#dfe1dc" stroke-width="0.8"/><text x="29" y="21.0" text-anchor="end">+6&#176;</text>
+<rect x="36.0" y="104.7" width="11.7" height="1.4" fill="#9aa09b"/>
+<circle cx="41.9" cy="124.2" r="2" fill="#fff" stroke="#1f2320" stroke-width="1"/>
+<text x="41.9" y="162" text-anchor="middle">1 Mar</text>
+<rect x="51.7" y="104.7" width="11.7" height="17.7" fill="#9aa09b"/>
+<circle cx="57.6" cy="96.7" r="2" fill="#fff" stroke="#1f2320" stroke-width="1"/>
+<rect x="67.4" y="104.7" width="11.7" height="3.3" fill="#9aa09b"/>
+<circle cx="73.3" cy="122.0" r="2" fill="#fff" stroke="#1f2320" stroke-width="1"/>
+<rect x="83.1" y="104.7" width="11.7" height="19.1" fill="#9aa09b"/>
+<circle cx="89.0" cy="116.9" r="2" fill="#fff" stroke="#1f2320" stroke-width="1"/>
+<rect x="98.9" y="104.7" width="11.7" height="6.5" fill="#9aa09b"/>
+<circle cx="104.7" cy="103.2" r="2" fill="#fff" stroke="#1f2320" stroke-width="1"/>
+<rect x="114.6" y="104.7" width="11.7" height="23.5" fill="#9aa09b"/>
+<circle cx="120.4" cy="117.7" r="2" fill="#fff" stroke="#1f2320" stroke-width="1"/>
+<rect x="130.3" y="104.7" width="11.7" height="27.8" fill="#9aa09b"/>
+<circle cx="136.1" cy="112.6" r="2" fill="#fff" stroke="#1f2320" stroke-width="1"/>
+<rect x="146.0" y="104.7" width="11.7" height="4.0" fill="#9aa09b"/>
+<circle cx="151.9" cy="103.9" r="2" fill="#fff" stroke="#1f2320" stroke-width="1"/>
+<text x="151.9" y="162" text-anchor="middle">8 Mar</text>
+<rect x="161.7" y="67.8" width="11.7" height="36.8" fill="#9aa09b"/>
+<circle cx="167.6" cy="87.3" r="2" fill="#fff" stroke="#1f2320" stroke-width="1"/>
+<rect x="177.4" y="104.7" width="11.7" height="8.3" fill="#9aa09b"/>
+<circle cx="183.3" cy="101.8" r="2" fill="#fff" stroke="#1f2320" stroke-width="1"/>
+<rect x="193.1" y="96.4" width="11.7" height="8.3" fill="#9aa09b"/>
+<circle cx="199.0" cy="122.0" r="2" fill="#fff" stroke="#1f2320" stroke-width="1"/>
+<rect x="208.9" y="104.7" width="11.7" height="10.8" fill="#9aa09b"/>
+<circle cx="214.7" cy="111.2" r="2" fill="#fff" stroke="#1f2320" stroke-width="1"/>
+<rect x="224.6" y="104.7" width="11.7" height="9.4" fill="#9aa09b"/>
+<circle cx="230.4" cy="101.8" r="2" fill="#fff" stroke="#1f2320" stroke-width="1"/>
+<rect x="240.3" y="104.7" width="11.7" height="27.4" fill="#9aa09b"/>
+<circle cx="246.1" cy="117.7" r="2" fill="#fff" stroke="#1f2320" stroke-width="1"/>
+<rect x="256.0" y="104.7" width="11.7" height="7.2" fill="#9aa09b"/>
+<circle cx="261.9" cy="119.8" r="2" fill="#fff" stroke="#1f2320" stroke-width="1"/>
+<text x="261.9" y="162" text-anchor="middle">15 Mar</text>
+<rect x="271.7" y="90.2" width="11.7" height="14.4" fill="#d9a441"/>
+<circle cx="277.6" cy="94.6" r="2" fill="#fff" stroke="#1f2320" stroke-width="1"/>
+<rect x="287.4" y="96.7" width="11.7" height="7.9" fill="#d9a441"/>
+<circle cx="293.3" cy="83.0" r="2" fill="#fff" stroke="#1f2320" stroke-width="1"/>
+<rect x="303.1" y="104.7" width="11.7" height="10.1" fill="#d9a441"/>
+<circle cx="309.0" cy="104.7" r="2" fill="#fff" stroke="#1f2320" stroke-width="1"/>
+<rect x="318.9" y="103.9" width="11.7" height="0.7" fill="#d9a441"/>
+<circle cx="324.7" cy="129.2" r="2" fill="#fff" stroke="#1f2320" stroke-width="1"/>
+<rect x="334.6" y="96.0" width="11.7" height="8.7" fill="#d9a441"/>
+<circle cx="340.4" cy="96.7" r="2" fill="#fff" stroke="#1f2320" stroke-width="1"/>
+<rect x="350.3" y="84.1" width="11.7" height="20.6" fill="#d9a441"/>
+<circle cx="356.1" cy="124.2" r="2" fill="#fff" stroke="#1f2320" stroke-width="1"/>
+<rect x="366.0" y="85.9" width="11.7" height="18.8" fill="#d9a441"/>
+<circle cx="371.9" cy="124.5" r="2" fill="#fff" stroke="#1f2320" stroke-width="1"/>
+<text x="371.9" y="162" text-anchor="middle">22 Mar</text>
+<rect x="381.7" y="96.0" width="11.7" height="8.7" fill="#d9a441"/>
+<circle cx="387.6" cy="101.1" r="2" fill="#fff" stroke="#1f2320" stroke-width="1"/>
+<rect x="397.4" y="101.1" width="11.7" height="3.6" fill="#d9a441"/>
+<circle cx="403.3" cy="114.8" r="2" fill="#fff" stroke="#1f2320" stroke-width="1"/>
+<rect x="413.1" y="84.4" width="11.7" height="20.2" fill="#d9a441"/>
+<circle cx="419.0" cy="73.6" r="2" fill="#fff" stroke="#1f2320" stroke-width="1"/>
+<rect x="428.9" y="86.6" width="11.7" height="18.1" fill="#d9a441"/>
+<circle cx="434.7" cy="95.6" r="2" fill="#fff" stroke="#1f2320" stroke-width="1"/>
+<rect x="444.6" y="93.5" width="11.7" height="11.2" fill="#d9a441"/>
+<circle cx="450.4" cy="95.3" r="2" fill="#fff" stroke="#1f2320" stroke-width="1"/>
+<rect x="460.3" y="75.8" width="11.7" height="28.9" fill="#9b2226"/>
+<circle cx="466.1" cy="120.6" r="2" fill="#fff" stroke="#1f2320" stroke-width="1"/>
+<rect x="476.0" y="98.2" width="11.7" height="6.5" fill="#9b2226"/>
+<circle cx="481.9" cy="107.2" r="2" fill="#fff" stroke="#1f2320" stroke-width="1"/>
+<text x="481.9" y="162" text-anchor="middle">29 Mar</text>
+<rect x="491.7" y="83.7" width="11.7" height="20.9" fill="#9b2226"/>
+<circle cx="497.6" cy="111.9" r="2" fill="#fff" stroke="#1f2320" stroke-width="1"/>
+<rect x="507.4" y="79.0" width="11.7" height="25.6" fill="#9b2226"/>
+<circle cx="513.3" cy="118.4" r="2" fill="#fff" stroke="#1f2320" stroke-width="1"/>
+<rect x="523.1" y="78.7" width="11.7" height="26.0" fill="#9b2226"/>
+<circle cx="529.0" cy="118.0" r="2" fill="#fff" stroke="#1f2320" stroke-width="1"/>
+<text x="529.0" y="162" text-anchor="middle">1 Apr</text>
+<rect x="538.9" y="98.2" width="11.7" height="6.5" fill="#9b2226"/>
+<circle cx="544.7" cy="111.9" r="2" fill="#fff" stroke="#1f2320" stroke-width="1"/>
+<circle cx="560.4" cy="118.4" r="2" fill="#fff" stroke="#1f2320" stroke-width="1"/>
+<rect x="570.3" y="87.3" width="11.7" height="17.3" fill="#9b2226"/>
+<circle cx="576.1" cy="119.5" r="2" fill="#fff" stroke="#1f2320" stroke-width="1"/>
+<rect x="586.0" y="94.6" width="11.7" height="10.1" fill="#9b2226"/>
+<circle cx="591.9" cy="122.7" r="2" fill="#fff" stroke="#1f2320" stroke-width="1"/>
+<rect x="601.7" y="80.1" width="11.7" height="24.6" fill="#9b2226"/>
+<circle cx="607.6" cy="137.2" r="2" fill="#fff" stroke="#1f2320" stroke-width="1"/>
+<rect x="617.4" y="66.8" width="11.7" height="37.9" fill="#9b2226"/>
+<circle cx="623.3" cy="128.5" r="2" fill="#fff" stroke="#1f2320" stroke-width="1"/>
+<rect x="633.1" y="64.6" width="11.7" height="40.1" fill="#9b2226"/>
+<circle cx="639.0" cy="109.0" r="2" fill="#fff" stroke="#1f2320" stroke-width="1"/>
+<text x="639.0" y="162" text-anchor="middle">8 Apr</text>
+<rect x="648.9" y="49.4" width="11.7" height="55.2" fill="#9b2226"/>
+<circle cx="654.7" cy="122.0" r="2" fill="#fff" stroke="#1f2320" stroke-width="1"/>
+<rect x="664.6" y="50.5" width="11.7" height="54.2" fill="#9b2226"/>
+<circle cx="670.4" cy="126.3" r="2" fill="#fff" stroke="#1f2320" stroke-width="1"/>
+<rect x="680.3" y="29.9" width="11.7" height="74.7" fill="#9b2226"/>
+<circle cx="686.1" cy="104.7" r="2" fill="#fff" stroke="#1f2320" stroke-width="1"/>
+<line x1="254.0" x2="254.0" y1="6" y2="148" stroke="#1f2320" stroke-dasharray="3 3"/><text x="258.0" y="13" fill="#1f2320">post and fence painted</text>
+<line x1="458.3" x2="458.3" y1="6" y2="148" stroke="#1f2320" stroke-dasharray="3 3"/><text x="462.3" y="13" fill="#1f2320">daytime left out from here</text>
+</svg>
+    <!-- chart:end -->
+    <figcaption>Bars: how much warmer S04 read than the other low-level stations in strong sun, one per day. Dots: the same at night, with no upward drift. On 11 April at 16:00 UTC it read 22.2&nbsp;&deg;C; the middle of the others was 14.4&nbsp;&deg;C.</figcaption>
+  </figure>
+  <p style="margin-top:2mm">The notebook says the fence and the post holding the thermometer shield were painted white on 15 March. Sunlight bouncing off fresh paint, or paint on the shield itself, would explain a fault that appears only in sunshine. <b>That cause is our best explanation, not a proven one</b>, which is why someone needs to look.</p>
+
+  <h2>One-hour visit plan</h2>
+  <p>Arrive <b>between 9 and 11 am local time on a clear day</b>, when the error has been largest (about 4&nbsp;&deg;C).</p>
+  <div class="two">
+    <ol class="steps">
+      <li><b>Look, don&rsquo;t touch (5 min).</b> Photograph the shield, post and fence from all four sides. Note the distance and direction to the fence.</li>
+      <li><b>Compare first (15 min).</b> Hang a second thermometer in shade, at the same height, beside the shield. Write down both readings every 5 minutes.</li>
+      <li><b>Inspect (10 min).</b> Is there paint on the shield or in its slots? Is it blocked, cracked, tilted or moved closer to the post? Is the sensor seated inside it?</li>
+    </ol>
+    <ol class="steps" start="4">
+      <li><b>Repair (10 min).</b> Clear or replace a painted shield. If it is sound, move it away from the white post and fence, and write down the new position.</li>
+      <li><b>Compare again (15 min).</b> The two thermometers should now agree within about 1&nbsp;&deg;C. If they still differ, the sensor needs replacing.</li>
+      <li><b>If time remains (5 min).</b> Pour a little water into the rain funnel and check the gauge counts it. It was blocked with leaves until 2 April.</li>
+    </ol>
+  </div>
+
+  <h2>Why not somewhere else</h2>
+  <table class="others">
+    <tbody>
+      <tr><td>Valley Library (second choice)</td><td>Its thermometer froze for 80 hours and has sent four impossible values, the last on 8 April. A loose cable is likely. But the freeze ended on 21 March, the bad single values are easy to remove, and an hour on site may show nothing. <b>Ask a volunteer to check the thermometer plug</b>; send the technician next if it freezes again.</td></tr>
+      <tr><td>Riverbend Farm</td><td>Wind can be corrected exactly enough in a spreadsheet. By phone: ask someone to set the logger to the new anemometer&rsquo;s unit, and <b>tell you the date</b> so the correction stops there.</td></tr>
+      <tr><td>South Hills Fire Station</td><td>By phone: ask someone to set the logger clock to UTC, check GPS time-setting is on, and note when.</td></tr>
+      <tr><td>North Mesa School</td><td>Calibrate the pressure board when a kit is available. Until then, keep subtracting 6.6 hPa.</td></tr>
+      <tr><td>Eastside, Plains Grange</td><td>Correct Eastside&rsquo;s position on the sheet and watch its humidity. Keep Plains Grange&rsquo;s data plan topped up.</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Looks wrong, but keep it</h2>
+  <p>Falls of 6&ndash;9&nbsp;&deg;C in an hour (biggest on 4 and 18&ndash;19 March) hit several stations within a few hours: that is weather. South Hills ran up to 7&nbsp;&deg;C warmer than the rest on a windy 6 March, which fits a warm mountain wind. Do not delete these.</p>
+
+  <h2>How sure we are</h2>
+  <p><b>Very sure:</b> the South Hills clock, North Mesa pressure, the Plains Grange gap and repeat, the Valley Library impossible values. <b>Fairly sure:</b> Riverbend&rsquo;s factor of 3.6 (the data suggests 3.8; weather alone cannot separate the two). <b>Least sure:</b> the date the Garden&rsquo;s warm error began. We start at 28 March; weaker signs appear from about 16 March, so be careful with its daytime values then. A fault present from day one might be missed.</p>
+</section>
+
+</body>
+</html>
