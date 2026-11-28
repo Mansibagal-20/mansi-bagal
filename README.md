@@ -1,4 +1,4 @@
-Full name: Your Full Name
+Full name: Mansi Bhairavnath Bagal
 Email: your.email@example.com
 Video: link to be added
 Run: `python checker.py PATH_TO_DATA_PACK`
@@ -18,7 +18,6 @@ Reads the data pack and writes `flags.csv` into the folder you run it from. It n
 | `DECISIONS.md` | The visit, my least certain call, AI mistakes, scaling, solar noon |
 | `tools/s04_chart.py` | Redraws the chart in the report: `python tools/s04_chart.py PACK` |
 | `tests/` | `python -m unittest discover tests` (14 tests on a made-up pack) |
-| `ai_logs/` | Record of the AI-assisted work, including what went wrong |
 
 The data pack is not in this repository.
 
