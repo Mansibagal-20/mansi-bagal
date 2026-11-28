@@ -1,6 +1,6 @@
 Full name: Mansi Bagal  
 Email: bagalmansi85@gmail.com  
-Video: link to be added  
+Video: https://drive.google.com/file/d/1DgsTe_yX2Bny-Ehekf8PP23rqFctPmsU/view?usp=sharing  
 Run: `python checker.py PATH_TO_DATA_PACK`
 
 # Ridgeline weather network checker
