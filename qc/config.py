@@ -31,6 +31,7 @@ ELEVATION_TOL_M = 50.0
 GAP_MIN_ROWS = 6                # report gaps of one hour or more
 
 PRESSURE_JUMP_HPA = 2.0         # sudden change against every other station
+PRESSURE_SHARP_HPA = 1.5        # ...and this much of it between two neighbouring readings
 PRESSURE_OFFSET_HPA = 10.0      # constant sea-level mismatch worth a site check
 
 WIND_FACTOR_MIN = 1.8           # daily wind ratio must change by at least this much
@@ -41,7 +42,8 @@ SUN_BIAS_SHIFT_C = 1.8          # change in (sunny minus night) temperature diff
 SUN_BIAS_ONSET_C = 1.0
 TEMP_STEP_C = 4.0               # whole-day offset against the network
 
-RAIN_MISSED_MM = 8.0            # neighbours' total while this gauge stayed at zero
+RAIN_MISSED_MM = 15.0           # neighbours' total while this gauge stayed at zero.
+                                # 8 mm was tried first and called ordinary patchy rain a fault.
 RAIN_DUMP_MM = 5.0              # in 10 minutes with dry neighbours
 
 DIM_SUN_RATIO = 0.6

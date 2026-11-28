@@ -88,7 +88,7 @@ def offset_segments(fixes):
     return segments
 
 
-def find_switch(rows, begin, old, new):
+def find_switch(rows, begin, old, new, usual):
     """Index of the first data row written under the new clock state."""
     change = timedelta(seconds=new["offset"] - old["offset"])
     last_old = old["fixes"][-1][0].gps
@@ -102,7 +102,6 @@ def find_switch(rows, begin, old, new):
         if before > first_new + slack:
             break
         jump = rows[i].logger_time - rows[i - 1].logger_time
-        usual = timedelta(minutes=10)
         if abs(jump - usual - change) <= max(timedelta(minutes=20), abs(change) / 4):
             return i
     # Otherwise switch halfway between the last old fix and the first new one.
@@ -126,7 +125,7 @@ def apply_clock(station):
         return []
     starts = [0]
     for old, new in zip(segments, segments[1:]):
-        starts.append(find_switch(station.rows, starts[-1], old, new))
+        starts.append(find_switch(station.rows, starts[-1], old, new, station.step))
     starts.append(len(station.rows))
 
     flags = []

@@ -35,7 +35,19 @@ def _pair_change(station, stations, split, before, after):
     return median(changes) if len(changes) >= 2 else None
 
 
+def _single_reading_change(station, stations, before, after):
+    """Change in (station - other) between two neighbouring readings, middle over all others."""
+    changes = []
+    for key, other in stations.items():
+        values = [station.get(before, "pressure_hpa"), other.get(before, "pressure_hpa"),
+                  station.get(after, "pressure_hpa"), other.get(after, "pressure_hpa")]
+        if key != station.sid and None not in values:
+            changes.append((values[2] - values[3]) - (values[0] - values[1]))
+    return median(changes) if len(changes) >= 2 else 0.0
+
+
 def find_pressure_steps(station, stations):
+    """A swapped or knocked sensor moves between one reading and the next. Weather does not."""
     times = station.times()
     candidates = []
     for t in times[6:-6]:
@@ -50,13 +62,15 @@ def find_pressure_steps(station, stations):
         lasting = _pair_change(station, stations, t, 2 * DAY, 2 * DAY)
         if lasting is None or lasting * jump <= 0 or abs(lasting) < max(1.5, 0.7 * abs(jump)):
             continue            # weather: the difference goes back to normal
-        # Several window positions see the same step; keep the sharpest raw reading change.
-        near = [u for u in times if abs(u - t) <= HOUR]
-        sharpest = max(near[1:], key=lambda u: abs(
-            (station.get(u, "pressure_hpa") or 0) - (station.get(u - station.step, "pressure_hpa")
-                                                     or station.get(u, "pressure_hpa") or 0)))
-        steps.append(sharpest)
-    return sorted(steps)
+        # Several window positions see the same step; find the exact reading where it happens.
+        i = times.index(t)
+        near = times[max(i - 6, 0):i + 7]      # by position, so a data gap cannot empty it
+        size, sharpest = max(
+            (abs(_single_reading_change(station, stations, a, b)), b)
+            for a, b in zip(near, near[1:]))
+        if size >= max(config.PRESSURE_SHARP_HPA, 0.6 * abs(lasting)):
+            steps.append(sharpest)
+    return sorted(set(steps))
 
 
 def _sea_level(station, t):
@@ -130,7 +144,8 @@ def check_pressure(stations):
                 sid, "pressure_hpa", segment[0], segment[-1],
                 f"pressure step of {offset:+.1f} hPa", "correct",
                 f"{verb} {abs(offset):.1f} hPa: the gap to all other stations changed suddenly at "
-                f"{stamp(steps[0])} and stayed changed", code="pressure_step", value=offset))
+                f"{stamp(steps[max(i - 1, 0)])} and stayed changed",
+                code="pressure_step", value=offset))
     return flags
 
 

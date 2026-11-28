@@ -7,23 +7,30 @@ Needs Python 3.9 or newer and nothing else.
 """
 import os
 import sys
-from datetime import timedelta
+from statistics import median_high, median_low
 
 from qc import basic, clock, compare, keep, loader
 from qc.flags import write_flags
 
 
 def add_log_notes(flags, notes):
-    """Quote a volunteer note written near the start of a problem. Evidence only, never a trigger."""
+    """Quote a volunteer note written near a problem. Evidence only, never a trigger."""
     for flag in flags:
         if flag.action == "keep" or flag.channel == "metadata":
             continue
-        near = [(day, text) for day, sid, text in notes if sid == flag.station_id
-                and -3 <= (flag.start.date() - day).days <= 14]
+        # Slow faults can show up days after whatever caused them.
+        lookback = 14 if flag.code == "sun_bias" else 2
+        near = []
+        for day, sid, text in notes:
+            if sid != flag.station_id or text.lower().startswith("routine"):
+                continue
+            from_start = (flag.start.date() - day).days
+            from_end = abs((flag.end.date() - day).days)
+            if -2 <= from_start <= lookback or from_end <= 1:
+                near.append((min(abs(from_start), from_end), day, text))
         if near:
-            day, text = max(near)
-            short = text.split(".")[0].strip()
-            flag.note += f" (log {day:%d %b}: {short})"
+            _, day, text = min(near)
+            flag.note += f" (log {day:%d %b}: {text.split('.')[0].strip()})"
 
 
 def run(pack):
@@ -40,8 +47,9 @@ def run(pack):
             print(f"warning: {station.sid} had {station.bad_lines} unreadable lines")
 
     # 2. Checks inside one station. These also hide bad values from later steps.
-    start = min(s.times()[0] for s in stations.values())
-    end = max(s.times()[-1] for s in stations.values())
+    # The middle start and end, so one station with a wild clock does not define the period.
+    start = median_low(s.times()[0] for s in stations.values())
+    end = median_high(s.times()[-1] for s in stations.values())
     for station in stations.values():
         flags += clock.check_position(station)
         flags += basic.check_gaps(station, start, end)

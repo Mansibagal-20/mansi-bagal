@@ -33,7 +33,7 @@ def check_cold_fronts(stations):
             if len(partners) >= 3:
                 worst = min(_hour_change(station, t) for t in falls if start <= t <= end)
                 flags.append(Flag(
-                    sid, "temp_c", start - HOUR, end, "sharp fall, real cold front", "keep",
+                    sid, "temp_c", start - HOUR, end, "sharp fall seen across network", "keep",
                     f"fell {-worst:.1f} C within an hour, and {len(partners)} other stations "
                     "fell sharply within 4 h", code="front", value=worst))
     return flags
