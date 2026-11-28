@@ -1,5 +1,5 @@
-Full name: Mansi Bhairavnath Bagal
-Email: your.email@example.com
+Full name: Mansi Bagal
+Email: bagalmansi85@gmail.com
 Video: link to be added
 Run: `python checker.py PATH_TO_DATA_PACK`
 
