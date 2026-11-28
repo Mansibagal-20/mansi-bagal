@@ -312,6 +312,9 @@ def check_rain(stations):
             if b - a < 2 * DAY:
                 continue
             inside = [t for t in times if a < t < b]
+            reported = sum(station.get(t, "rain_mm") is not None for t in inside)
+            if reported < 0.8 * len(inside):
+                continue        # blank readings are not the same as a gauge reading zero
             per_day = {}
             for day, day_times in by_day(inside).items():
                 per_day[day] = median(sum(o.get(t, "rain_mm") or 0 for t in day_times)

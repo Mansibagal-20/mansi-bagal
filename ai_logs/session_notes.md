@@ -24,3 +24,4 @@ The AI explored the data, wrote the code, tests, report and the text documents.
 7. The report first printed on 4 pages, then 3, then 2 after cutting words and shrinking the chart.
 8. `DECISIONS.md` was too long at 965 words and was cut. A claim that all stations lie within half a degree of longitude was wrong (the spread is about 0.86°) and was corrected. A comparison described as "against the other low stations" had been computed against all stations and was reworded.
 9. Some commands failed for tool reasons (a temporary file path was refused; a safety check timed out) and were run again.
+10. A last test with rough inputs (short, blank, missing or reordered files) found no crashes, but a station with blank rain values was reported as a blocked gauge. Blank readings are no longer counted as zero rain.
