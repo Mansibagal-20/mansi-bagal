@@ -1,0 +1,23 @@
+station_id,channel,start_utc,end_utc,issue,action,note
+S02,temp_c,2025-03-11 01:40,2025-03-11 03:10,sharp fall seen across network,keep,"fell 6.4 C within an hour, and 5 other stations fell sharply within 4 h"
+S02,pressure_hpa,2025-03-21 17:20,2025-04-11 23:50,pressure step of +6.6 hPa,correct,"subtract 6.6 hPa: the gap to all other stations changed suddenly at 21 Mar 17:20 and stayed changed (log 21 Mar: Pressure reading looked ""a bit off"" to the science teacher)"
+S03,temp_c,2025-03-05 14:20,2025-03-05 14:20,impossible temperature,exclude,"1 reading(s) of -40, outside -39 to 55"
+S03,temp_c,2025-03-11 02:40,2025-03-11 03:40,sharp fall seen across network,keep,"fell 6.0 C within an hour, and 5 other stations fell sharply within 4 h"
+S03,temp_c,2025-03-12 03:40,2025-03-12 03:40,impossible temperature,exclude,"1 reading(s) of 85, outside -39 to 55"
+S03,temp_c,2025-03-18 06:00,2025-03-21 14:00,temperature frozen,exclude,exactly 6.5 for 481 readings in a row (80 h)
+S03,temp_c,2025-04-02 22:10,2025-04-02 22:10,impossible temperature,exclude,"1 reading(s) of -40, outside -39 to 55"
+S03,temp_c,2025-04-08 09:50,2025-04-08 09:50,impossible temperature,exclude,"1 reading(s) of 85, outside -39 to 55"
+S04,temp_c,2025-03-18 23:00,2025-03-19 00:00,sharp fall seen across network,keep,"fell 6.1 C within an hour, and 5 other stations fell sharply within 4 h"
+S04,temp_c,2025-03-28 00:00,2025-04-11 23:50,reads warm in sunshine,exclude,in strong sun it runs +3.7 C above its usual gap to the network (last 5 sunny days) while nights are unchanged; daytime values are not usable (log 15 Mar: Garden committee repainted the fence and the post the shield is on)
+S04,rain_mm,2025-03-29 02:50,2025-04-02 16:30,rain gauge blocked,exclude,"recorded nothing from 29 Mar 02:50 while the other stations collected a median 31 mm, then released 33.4 mm between 02 Apr 16:10 and 02 Apr 16:30 (log 02 Apr: Rain gauge funnel was full of leaves and a bit of a bird nest)"
+S05,metadata,2025-03-01 00:00,2025-04-11 23:50,sheet position wrong by 20.5 km,correct,"use 39.7540, -104.8957 (median of 982 GPS fixes) instead of the sheet's 39.5700, -104.8957"
+S05,rh_pct,2025-03-07 12:10,2025-03-11 00:00,humidity stuck above 100%,exclude,"451 readings between 101% and 105% in this window, which air cannot do (log 10 Mar: Kids asked why the humidity says 100 all week when it's sunny)"
+S05,temp_c,2025-03-18 23:00,2025-03-19 00:10,sharp fall seen across network,keep,"fell 6.3 C within an hour, and 5 other stations fell sharply within 4 h"
+S06,temp_c,2025-03-03 23:40,2025-03-04 01:20,sharp fall seen across network,keep,"fell 8.7 C within an hour, and 5 other stations fell sharply within 4 h"
+S06,temp_c,2025-03-06 18:30,2025-03-06 21:10,warm spell with strong wind,keep,"up to 7.2 C above the network with wind around 22 km/h, the pattern of a downslope wind rather than a sensor fault"
+S06,temp_c,2025-03-18 23:40,2025-03-19 01:20,sharp fall seen across network,keep,"fell 7.8 C within an hour, and 5 other stations fell sharply within 4 h"
+S06,all,2025-03-24 16:10,2025-04-11 23:50,logger clock 6 h behind UTC,correct,add 6 h to logger stamps 24 Mar 10:10 to 11 Apr 17:50: 435 GPS fixes show the logger 6 h behind satellite time (log 24 Mar: Battery was flat after the cloudy week)
+S07,wind_kmh,2025-03-26 15:40,2025-04-11 23:50,wind reported in the wrong unit,correct,multiply by 3.6 (looks like m/s): against the other stations it changed by a factor of 3.8 at 26 Mar 15:40 (log 26 Mar: Old anemometer cups cracked)
+S08,all,2025-03-16 14:00,2025-03-18 01:30,no data received,exclude,"214 readings (35.7 h) are absent, so do not treat days in this window as complete (log 17 Mar: Data stopped showing up on the website since yesterday morning)"
+S08,temp_c,2025-03-18 20:50,2025-03-18 22:10,sharp fall seen across network,keep,"fell 6.9 C within an hour, and 5 other stations fell sharply within 4 h"
+S08,all,2025-04-05 00:00,2025-04-05 23:50,readings sent twice,correct,"keep one copy: 144 rows appear a second time with identical values (log 05 Apr: Website showed the same day twice? Ignored, probably the website)"
