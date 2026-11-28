@@ -1,0 +1,12 @@
+# the data pack is private, never commit it
+*.zip
+data_pack/
+ridgeline_data_pack*/
+*.nmea
+data/
+gps/
+stations.csv
+maintenance_log.md
+
+__pycache__/
+*.pyc
